@@ -1,0 +1,19 @@
+---
+- name: Test
+  hosts: v2
+  become: true
+  tasks:
+    - name: Install HTTPD
+      ansible.builtin.yum:
+        name: httpd
+        state: latest
+    - name: Start
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+...
+
+
+
+    
